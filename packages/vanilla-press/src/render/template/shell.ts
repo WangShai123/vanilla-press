@@ -1,30 +1,30 @@
-import type { RuntimeConfig } from '../../types.ts'
-import { editorClassName } from '../../utilities/editor-size.ts'
-import { renderFooterInfo, renderSocialList } from './chrome.ts'
+import type { RuntimeConfig } from '../../types.ts';
+import { editorClassName } from '../../utilities/editor-size.ts';
+import { renderFooterInfo, renderSocialList } from './chrome.ts';
 
 interface ShellOptions {
-  body: string
-  config: RuntimeConfig
-  sidebarEnabled: boolean
-  tocEnabled: boolean
-  sidebar?: string
-  mobileSidebar?: string
+  body: string;
+  config: RuntimeConfig;
+  sidebarEnabled: boolean;
+  tocEnabled: boolean;
+  sidebar?: string;
+  mobileSidebar?: string;
 }
 
 interface AsideOptions {
-  config: RuntimeConfig
-  toc: string
+  config: RuntimeConfig;
+  toc: string;
 }
 
 interface ShellContextOptions {
-  config: RuntimeConfig
-  sidebarEnabled: boolean
-  tocEnabled: boolean
-  header?: string
-  headerDocNav?: string
-  sidebar?: string
-  mobileSidebar?: string
-  prevNext?: string
+  config: RuntimeConfig;
+  sidebarEnabled: boolean;
+  tocEnabled: boolean;
+  header?: string;
+  headerDocNav?: string;
+  sidebar?: string;
+  mobileSidebar?: string;
+  prevNext?: string;
 }
 
 function renderSidebar(sidebarEnabled: boolean, sidebar = ''): string {
@@ -32,13 +32,13 @@ function renderSidebar(sidebarEnabled: boolean, sidebar = ''): string {
     ? `    <aside class="vp-sidebar">
       ${sidebar}
     </aside>`
-    : ''
+    : '';
 }
 
 function renderToc(tocEnabled: boolean): string {
   return tocEnabled
     ? '        <div class="vp-toc" data-vp-toc aria-label="页面目录"></div>'
-    : ''
+    : '';
 }
 
 function renderAside({ config, toc }: AsideOptions): string {
@@ -47,7 +47,7 @@ function renderAside({ config, toc }: AsideOptions): string {
 ${toc}
         <div class="vp-aside-custom" data-vp-aside-custom></div>
       </aside>`
-    : ''
+    : '';
 }
 
 export function renderPageShell({
@@ -58,13 +58,13 @@ export function renderPageShell({
   sidebar = '',
   mobileSidebar = '',
 }: ShellOptions): string {
-  const sidebarHtml = renderSidebar(sidebarEnabled, sidebar)
-  const toc = renderToc(tocEnabled)
-  const aside = renderAside({ config, toc })
-  const hasAside = Boolean(aside)
-  const editorClass = editorClassName(config)
-  const footerInfo = renderFooterInfo(config)
-  const socialList = renderSocialList(config)
+  const sidebarHtml = renderSidebar(sidebarEnabled, sidebar);
+  const toc = renderToc(tocEnabled);
+  const aside = renderAside({ config, toc });
+  const hasAside = Boolean(aside);
+  const editorClass = editorClassName(config);
+  const footerInfo = renderFooterInfo(config);
+  const socialList = renderSocialList(config);
 
   return `${mobileSidebar}
   <main class="vp-shell${sidebarEnabled ? ' has-sidebar' : ''}">
@@ -81,7 +81,7 @@ ${sidebarHtml}
 ${aside}
     </section>
   </main>
-  <footer class="vp-footer" data-vp-footer>${footerInfo}${socialList}</footer>`
+  <footer class="vp-footer" data-vp-footer>${footerInfo}${socialList}</footer>`;
 }
 
 export function createPageShellContext({
@@ -94,13 +94,13 @@ export function createPageShellContext({
   mobileSidebar = '',
   prevNext = '',
 }: ShellContextOptions) {
-  const sidebarHtml = renderSidebar(sidebarEnabled, sidebar)
-  const toc = renderToc(tocEnabled)
-  const aside = renderAside({ config, toc })
-  const hasAside = Boolean(aside)
-  const editorClass = editorClassName(config)
-  const footerInfo = renderFooterInfo(config)
-  const socialList = renderSocialList(config)
+  const sidebarHtml = renderSidebar(sidebarEnabled, sidebar);
+  const toc = renderToc(tocEnabled);
+  const aside = renderAside({ config, toc });
+  const hasAside = Boolean(aside);
+  const editorClass = editorClassName(config);
+  const footerInfo = renderFooterInfo(config);
+  const socialList = renderSocialList(config);
 
   return {
     shell: {
@@ -119,5 +119,5 @@ export function createPageShellContext({
       'footer-info': footerInfo,
       'social-list': socialList,
     },
-  }
+  };
 }

@@ -1,4 +1,4 @@
-import type { RuntimeConfig } from 'vanilla-press'
+import type { RuntimeConfig } from 'vanilla-press';
 
 export default {
   siteName: 'VanillaPress',
@@ -66,4 +66,4 @@ export default {
       },
     },
   },
-} satisfies RuntimeConfig
+} satisfies RuntimeConfig;

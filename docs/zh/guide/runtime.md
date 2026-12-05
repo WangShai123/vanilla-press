@@ -79,12 +79,12 @@ export function info() {
 @tab 示例
 
 ```ts
-const name = 'VanillaPress'
-const version = '1.5' // [!code highlight]
+const name = 'VanillaPress';
+const version = '1.5'; // [!code highlight]
 
 export function info() {
   // [!code highlight:3]
-  return `${name}@${version}`
+  return `${name}@${version}`;
 }
 ```
 
@@ -92,12 +92,12 @@ export function info() {
 
 ````markdown
 ```ts
-const name = 'VanillaPress'
-const version = '1.5' // [!code highlight]
+const name = 'VanillaPress';
+const version = '1.5'; // [!code highlight]
 
 export function info() {
   // [!code highlight:3]
-  return `${name}@${version}`
+  return `${name}@${version}`;
 }
 ```
 ````
@@ -114,11 +114,11 @@ export function info() {
 @tab 示例
 
 ```ts
-const name = 'VanillaPress'
-const version = '1.5' // [!code focus]
+const name = 'VanillaPress';
+const version = '1.5'; // [!code focus]
 
 export function info() {
-  return `${name}@${version}` // [!code focus]
+  return `${name}@${version}`; // [!code focus]
 }
 ```
 
@@ -126,11 +126,11 @@ export function info() {
 
 ````markdown
 ```ts
-const name = 'VanillaPress'
-const version = '1.5' // [!code focus]
+const name = 'VanillaPress';
+const version = '1.5'; // [!code focus]
 
 export function info() {
-  return `${name}@${version}` // [!code focus]
+  return `${name}@${version}`; // [!code focus]
 }
 ```
 ````
@@ -145,8 +145,8 @@ export function info() {
 ```ts
 export function createApp() {
   // [!code focus:3]
-  const app = {}
-  return app
+  const app = {};
+  return app;
 }
 ```
 
@@ -156,8 +156,8 @@ export function createApp() {
 ```ts
 export function createApp() {
   // [!code focus:3]
-  const app = {}
-  return app
+  const app = {};
+  return app;
 }
 ```
 ````
@@ -172,18 +172,18 @@ export function createApp() {
 @tab 示例
 
 ```ts
-const theme = 'github-light-default'
-const darkTheme = 'github-dark-default' // [!code --]
-const darkTheme = 'github-dark-high-contrast' // [!code ++]
+const theme = 'github-light-default';
+const darkTheme = 'github-dark-default'; // [!code --]
+const darkTheme = 'github-dark-high-contrast'; // [!code ++]
 ```
 
 @tab 语法
 
 ````markdown
 ```ts
-const theme = 'github-light-default'
-const darkTheme = 'github-dark-default' // [!code --]
-const darkTheme = 'github-dark-high-contrast' // [!code ++]
+const theme = 'github-light-default';
+const darkTheme = 'github-dark-default'; // [!code --]
+const darkTheme = 'github-dark-high-contrast'; // [!code ++]
 ```
 ````
 
@@ -198,10 +198,10 @@ const darkTheme = 'github-dark-high-contrast' // [!code ++]
 
 ```ts
 function loadTheme(theme?: string) {
-  if (!theme) return 'github-light-default' // [!code warning]
-  if (theme === 'unknown') throw new Error('Invalid theme') // [!code error]
+  if (!theme) return 'github-light-default'; // [!code warning]
+  if (theme === 'unknown') throw new Error('Invalid theme'); // [!code error]
 
-  return theme
+  return theme;
 }
 ```
 
@@ -210,10 +210,10 @@ function loadTheme(theme?: string) {
 ````markdown
 ```ts
 function loadTheme(theme?: string) {
-  if (!theme) return 'github-light-default' // [!code warning]
-  if (theme === 'unknown') throw new Error('Invalid theme') // [!code error]
+  if (!theme) return 'github-light-default'; // [!code warning]
+  if (theme === 'unknown') throw new Error('Invalid theme'); // [!code error]
 
-  return theme
+  return theme;
 }
 ```
 ````
@@ -228,16 +228,16 @@ function loadTheme(theme?: string) {
 @tab 示例
 
 ```ts line-numbers
-export const siteName = 'VanillaPress'
-export const version = '1.5'
+export const siteName = 'VanillaPress';
+export const version = '1.5';
 ```
 
 @tab 语法
 
 ````markdown
 ```ts line-numbers
-export const siteName = 'VanillaPress'
-export const version = '1.5'
+export const siteName = 'VanillaPress';
+export const version = '1.5';
 ```
 ````
 
@@ -250,7 +250,7 @@ export const version = '1.5'
 
 ```ts line-numbers=10
 export function mount() {
-  return true
+  return true;
 }
 ```
 
@@ -259,7 +259,7 @@ export function mount() {
 ````markdown
 ```ts line-numbers=10
 export function mount() {
-  return true
+  return true;
 }
 ```
 ````

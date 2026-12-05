@@ -43,7 +43,7 @@
 
 .vp-nav-title:hover,
 .vp-nav-title.is-active,
-.vp-nav-item.is-active>.vp-nav-title {
+.vp-nav-item.is-active > .vp-nav-title {
   color: var(--tone-text);
   background: var(--tone-soft);
 }
@@ -87,11 +87,11 @@
   transition: transform 0.18s ease;
 }
 
-.vp-nav-item.has-children>.vp-nav-title {
+.vp-nav-item.has-children > .vp-nav-title {
   padding-right: 36px;
 }
 
-.vp-nav-item.is-collapsed>.vp-nav-toggle svg {
+.vp-nav-item.is-collapsed > .vp-nav-toggle svg {
   transform: rotate(-90deg);
 }
 

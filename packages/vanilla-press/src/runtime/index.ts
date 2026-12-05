@@ -1,11 +1,11 @@
-import { all, q } from 'vanilla-jui'
+import { all, q } from 'vanilla-jui';
 
-import './icons.ts'
-import { initAccordion } from '../components/accordion.ts'
-import { initOffcanvas } from '../components/offcanvas.ts'
-import { initTabs } from '../components/tabs.ts'
-import { initTip } from '../components/tip.ts'
-import { initTree } from '../components/tree.ts'
+import './icons.ts';
+import { initAccordion } from '../components/accordion.ts';
+import { initOffcanvas } from '../components/offcanvas.ts';
+import { initTabs } from '../components/tabs.ts';
+import { initTip } from '../components/tip.ts';
+import { initTree } from '../components/tree.ts';
 import type {
   RuntimeConfig,
   LanguagesConfig,
@@ -13,42 +13,42 @@ import type {
   RuntimePage,
   RuntimeSidebar,
   SearchSource,
-} from '../types.ts'
+} from '../types.ts';
 import {
   isLlmsEnabled,
   isSearchEnabled,
   isTocEnabled,
-} from '../utilities/features.ts'
-import { initDocChrome } from './chrome.ts'
-import { initCodeBlock } from './code-block.ts'
-import { initEditorSize } from './editor-size.ts'
-import { initLlms } from './llms.ts'
-import { initMobileSecondary } from './menu.ts'
-import { initSearch } from './search.ts'
-import { initToc } from './toc.ts'
+} from '../utilities/features.ts';
+import { initDocChrome } from './chrome.ts';
+import { initCodeBlock } from './code-block.ts';
+import { initEditorSize } from './editor-size.ts';
+import { initLlms } from './llms.ts';
+import { initMobileSecondary } from './menu.ts';
+import { initSearch } from './search.ts';
+import { initToc } from './toc.ts';
 
-type ComponentInit = (root: Document | Element, config?: RuntimeConfig) => void
+type ComponentInit = (root: Document | Element, config?: RuntimeConfig) => void;
 
 interface ComponentRegistryEntry {
-  init: ComponentInit
-  dependsOn: string[]
+  init: ComponentInit;
+  dependsOn: string[];
 }
 
 export interface RuntimeCustomComponent {
-  name: string
-  init?: ComponentInit
-  dependsOn?: string[]
+  name: string;
+  init?: ComponentInit;
+  dependsOn?: string[];
 }
 
 export interface DocPageOptions {
-  config?: RuntimeConfig
-  menu?: NavItem[]
-  sidebar?: RuntimeSidebar
-  languages?: LanguagesConfig
-  page?: RuntimePage
-  search?: SearchSource
-  components?: unknown
-  customComponents?: RuntimeCustomComponent[]
+  config?: RuntimeConfig;
+  menu?: NavItem[];
+  sidebar?: RuntimeSidebar;
+  languages?: LanguagesConfig;
+  page?: RuntimePage;
+  search?: SearchSource;
+  components?: unknown;
+  customComponents?: RuntimeCustomComponent[];
 }
 
 const builtinComponentRegistry: Record<string, ComponentRegistryEntry> = {
@@ -76,13 +76,13 @@ const builtinComponentRegistry: Record<string, ComponentRegistryEntry> = {
     init: initCodeBlock,
     dependsOn: [],
   },
-}
+};
 
 function isComponentName(
   value: unknown,
   registry: Record<string, ComponentRegistryEntry>
 ): value is string {
-  return typeof value === 'string' && value in registry
+  return typeof value === 'string' && value in registry;
 }
 
 function createComponentRegistry(
@@ -90,11 +90,11 @@ function createComponentRegistry(
 ): Record<string, ComponentRegistryEntry> {
   const registry: Record<string, ComponentRegistryEntry> = {
     ...builtinComponentRegistry,
-  }
+  };
 
   for (const component of customComponents) {
-    const name = String(component?.name || '').trim()
-    if (!name || typeof component.init !== 'function') continue
+    const name = String(component?.name || '').trim();
+    if (!name || typeof component.init !== 'function') continue;
     registry[name] = {
       init: component.init,
       dependsOn: Array.isArray(component.dependsOn)
@@ -102,96 +102,96 @@ function createComponentRegistry(
             (item): item is string => typeof item === 'string'
           )
         : [],
-    }
+    };
   }
 
-  return registry
+  return registry;
 }
 
 function expandWithDependencies(
   names: string[],
   registry: Record<string, ComponentRegistryEntry>
 ): string[] {
-  const result = new Set<string>()
-  const stack = [...names]
+  const result = new Set<string>();
+  const stack = [...names];
 
   while (stack.length) {
-    const name = stack.pop()
-    if (!name) continue
-    const entry = registry[name]
-    if (!entry) continue
-    if (result.has(name)) continue
+    const name = stack.pop();
+    if (!name) continue;
+    const entry = registry[name];
+    if (!entry) continue;
+    if (result.has(name)) continue;
 
-    result.add(name)
+    result.add(name);
     for (const dependency of entry.dependsOn) {
-      if (!result.has(dependency)) stack.push(dependency)
+      if (!result.has(dependency)) stack.push(dependency);
     }
   }
 
-  return Array.from(result)
+  return Array.from(result);
 }
 
 function normalizeComponents(
   value: unknown,
   registry: Record<string, ComponentRegistryEntry>
 ): string[] {
-  const names = Array.isArray(value) ? value : Object.keys(registry)
-  const seen = new Set<string>()
-  const result: string[] = []
+  const names = Array.isArray(value) ? value : Object.keys(registry);
+  const seen = new Set<string>();
+  const result: string[] = [];
 
   for (const name of names) {
-    if (!isComponentName(name, registry) || seen.has(name)) continue
-    seen.add(name)
-    result.push(name)
+    if (!isComponentName(name, registry) || seen.has(name)) continue;
+    seen.add(name);
+    result.push(name);
   }
 
-  return result
+  return result;
 }
 
 function resolveExecutionOrder(
   names: string[],
   registry: Record<string, ComponentRegistryEntry>
 ): string[] {
-  const selected = new Set(expandWithDependencies(names, registry))
-  const visiting = new Set<string>()
-  const visited = new Set<string>()
-  const order: string[] = []
+  const selected = new Set(expandWithDependencies(names, registry));
+  const visiting = new Set<string>();
+  const visited = new Set<string>();
+  const order: string[] = [];
 
   const visit = (name: string): void => {
-    if (!selected.has(name) || visited.has(name)) return
-    if (visiting.has(name)) return
+    if (!selected.has(name) || visited.has(name)) return;
+    if (visiting.has(name)) return;
 
-    visiting.add(name)
+    visiting.add(name);
 
     for (const dependency of registry[name]?.dependsOn || []) {
-      visit(dependency)
+      visit(dependency);
     }
 
-    visiting.delete(name)
-    visited.add(name)
-    order.push(name)
-  }
+    visiting.delete(name);
+    visited.add(name);
+    order.push(name);
+  };
 
   for (const name of selected) {
-    visit(name)
+    visit(name);
   }
 
-  return order
+  return order;
 }
 
 function countPending(root: Document | Element, name: string): number {
   return all(`[data-vp-component="${name}"]:not([data-vp-ready="true"])`, root)
-    .length
+    .length;
 }
 
 function hasPending(root: Document | Element, names: string[]): boolean {
-  return names.some((name) => countPending(root, name) > 0)
+  return names.some((name) => countPending(root, name) > 0);
 }
 
 function nodeContainsComponents(node: Node): boolean {
-  if (!(node instanceof Element)) return false
-  if (node.hasAttribute('data-vp-component')) return true
-  return Boolean(q('[data-vp-component]', node))
+  if (!(node instanceof Element)) return false;
+  if (node.hasAttribute('data-vp-component')) return true;
+  return Boolean(q('[data-vp-component]', node));
 }
 
 function initComponents(
@@ -201,25 +201,25 @@ function initComponents(
   config: RuntimeConfig = {},
   maxPasses = 5
 ): void {
-  const ordered = resolveExecutionOrder(names, registry)
+  const ordered = resolveExecutionOrder(names, registry);
 
   for (let pass = 0; pass < maxPasses; pass += 1) {
-    let progressed = false
+    let progressed = false;
 
     for (const name of ordered) {
-      const init = registry[name]?.init
-      if (!init) continue
+      const init = registry[name]?.init;
+      if (!init) continue;
 
-      const before = countPending(root, name)
-      if (!before) continue
+      const before = countPending(root, name);
+      if (!before) continue;
 
-      init(root, config)
+      init(root, config);
 
-      const after = countPending(root, name)
-      if (after < before) progressed = true
+      const after = countPending(root, name);
+      if (after < before) progressed = true;
     }
 
-    if (!progressed) break
+    if (!progressed) break;
   }
 }
 
@@ -228,32 +228,32 @@ function watchDynamicComponents(
   registry: Record<string, ComponentRegistryEntry>,
   config: RuntimeConfig = {}
 ): void {
-  if (typeof MutationObserver === 'undefined') return
-  if (!document.body) return
+  if (typeof MutationObserver === 'undefined') return;
+  if (!document.body) return;
 
-  let scheduled = false
+  let scheduled = false;
   const rerun = () => {
-    scheduled = false
-    if (!hasPending(document, names)) return
-    initComponents(document, names, registry, config)
-  }
+    scheduled = false;
+    if (!hasPending(document, names)) return;
+    initComponents(document, names, registry, config);
+  };
 
   const observer = new MutationObserver((records) => {
     const found = records.some((record) =>
       Array.from(record.addedNodes).some((node) => nodeContainsComponents(node))
-    )
+    );
 
-    if (!found || scheduled) return
-    scheduled = true
-    queueMicrotask(rerun)
-  })
+    if (!found || scheduled) return;
+    scheduled = true;
+    queueMicrotask(rerun);
+  });
 
-  observer.observe(document.body, { childList: true, subtree: true })
+  observer.observe(document.body, { childList: true, subtree: true });
 }
 
 export function initDocPage(options: DocPageOptions = {}): void {
-  const componentRegistry = createComponentRegistry(options.customComponents)
-  const components = normalizeComponents(options.components, componentRegistry)
+  const componentRegistry = createComponentRegistry(options.customComponents);
+  const components = normalizeComponents(options.components, componentRegistry);
 
   const chrome = initDocChrome(
     options.config,
@@ -261,9 +261,9 @@ export function initDocPage(options: DocPageOptions = {}): void {
     [],
     options.languages,
     options.page
-  )
+  );
 
-  if (chrome?.redirected) return
+  if (chrome?.redirected) return;
 
   if (isSearchEnabled(options.config)) {
     initSearch(
@@ -272,17 +272,17 @@ export function initDocPage(options: DocPageOptions = {}): void {
       options.page,
       chrome.i18n,
       chrome.locale
-    )
+    );
   }
-  initEditorSize(options.config)
+  initEditorSize(options.config);
   if (isLlmsEnabled(options.config)) {
-    initLlms(chrome.i18n)
+    initLlms(chrome.i18n);
   }
-  initComponents(document, components, componentRegistry, options.config)
-  watchDynamicComponents(components, componentRegistry, options.config)
+  initComponents(document, components, componentRegistry, options.config);
+  watchDynamicComponents(components, componentRegistry, options.config);
 
-  initMobileSecondary(chrome.i18n, options.config)
+  initMobileSecondary(chrome.i18n, options.config);
   if (isTocEnabled(options.config)) {
-    initToc(options.config)
+    initToc(options.config);
   }
 }

@@ -3,21 +3,21 @@
   margin-block: 20px;
 }
 
-.vp-content mjx-container[jax="SVG"] {
+.vp-content mjx-container[jax='SVG'] {
   direction: ltr;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-.vp-content mjx-container[jax="SVG"]>svg {
+.vp-content mjx-container[jax='SVG'] > svg {
   min-width: 1px;
   min-height: 1px;
   overflow: visible;
   display: unset;
 }
 
-.vp-content mjx-container[display="true"] {
+.vp-content mjx-container[display='true'] {
   display: block;
   margin-block: 20px;
   text-align: center;
@@ -155,7 +155,7 @@ a[data-vp-external-link] span.external-link svg {
 
 .vp-prev-next-link:hover {
   border-color: var(--tone-ring);
-  background: var(--tone-subtle)
+  background: var(--tone-subtle);
 }
 
 .vp-prev-next-link.is-next {
@@ -188,7 +188,7 @@ a[data-vp-external-link] span.external-link svg {
   align-items: center;
 }
 
-.vp-prev-next-label>span {
+.vp-prev-next-label > span {
   flex: 0 1 auto;
   min-width: 0;
 }
@@ -216,16 +216,16 @@ a[data-vp-external-link] span.external-link svg {
   --tab-panel-padding: 16px;
 }
 
-.j-tabs .panel-item> :first-child {
+.j-tabs .panel-item > :first-child {
   margin-top: 0;
 }
 
-.j-tabs .tab-panel .panel-item>*+* {
+.j-tabs .tab-panel .panel-item > * + * {
   margin-top: 12px;
 }
 
-.j-tabs .panel-item> :last-child,
-.j-tabs .panel-item details[open]>*:last-child {
+.j-tabs .panel-item > :last-child,
+.j-tabs .panel-item details[open] > *:last-child {
   margin-bottom: 0;
 }
 
@@ -241,11 +241,11 @@ a[data-vp-external-link] span.external-link svg {
   padding: 16px;
 }
 
-.j-accordion .panel-body>*:first-child {
+.j-accordion .panel-body > *:first-child {
   margin-top: 0;
 }
 
-.j-accordion .panel-body>*:last-child {
+.j-accordion .panel-body > *:last-child {
   margin-bottom: 0;
 }
 
@@ -267,7 +267,7 @@ a[data-vp-external-link] span.external-link svg {
   list-style: none;
 }
 
-.j-editor .j-tree>.j-tree-list:first-child {
+.j-editor .j-tree > .j-tree-list:first-child {
   padding: 0;
   margin: 0;
 }
@@ -303,13 +303,17 @@ a[data-vp-external-link] span.external-link svg {
   line-height: inherit;
 }
 
-.dark .code-block .line>span {
+.dark .code-block .line > span {
   background-color: transparent !important;
 }
 
 .code-block .line.highlighted,
 .dark .code-block .line.highlighted {
-  background-color: color-mix(in srgb, var(--ui-blue) 12%, transparent) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--ui-blue) 12%,
+    transparent
+  ) !important;
 }
 
 .code-block .line.diff {
@@ -324,7 +328,11 @@ a[data-vp-external-link] span.external-link svg {
 
 .code-block .line.diff.add,
 .dark .code-block .line.diff.add {
-  background-color: color-mix(in srgb, var(--state-success) 20%, transparent) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--state-success) 20%,
+    transparent
+  ) !important;
 }
 
 .code-block .line.diff.add::before {
@@ -333,7 +341,11 @@ a[data-vp-external-link] span.external-link svg {
 
 .code-block .line.diff.remove,
 .dark .code-block .line.diff.remove {
-  background-color: color-mix(in srgb, var(--state-error) 20%, transparent) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--state-error) 20%,
+    transparent
+  ) !important;
 }
 
 .code-block .line.diff.remove::before {
@@ -342,12 +354,20 @@ a[data-vp-external-link] span.external-link svg {
 
 .code-block .line.warning,
 .dark .code-block .line.warning {
-  background-color: color-mix(in srgb, var(--state-warning) 20%, transparent) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--state-warning) 20%,
+    transparent
+  ) !important;
 }
 
 .code-block .line.error,
 .dark .code-block .line.error {
-  background-color: color-mix(in srgb, var(--state-error) 35%, transparent) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--state-error) 35%,
+    transparent
+  ) !important;
 }
 
 .code-block.has-focused-lines .line:not(.focused) {

@@ -60,12 +60,12 @@ export default {
     }
   }
 } satisfies RuntimeConfig;
-`
+`;
 
 export const DEFAULT_FOOTER_SCRIPT_TS = `import type { FooterScriptConfig } from 'vanilla-press';
 
 export default \`\` satisfies FooterScriptConfig;
-`
+`;
 
 export const DEFAULT_ROBOTS_CONFIG = {
   rules: [
@@ -75,7 +75,7 @@ export const DEFAULT_ROBOTS_CONFIG = {
       disallow: [],
     },
   ],
-}
+};
 
 export const DEFAULT_ROBOTS_TS = `import type { RobotsConfig } from 'vanilla-press';
 
@@ -88,7 +88,7 @@ export default {
     }
   ]
 } satisfies RobotsConfig;
-`
+`;
 
 export const DEFAULT_LLMS_CONFIG = {
   title: 'VanillaPress',
@@ -112,7 +112,7 @@ export const DEFAULT_LLMS_CONFIG = {
       },
     },
   },
-}
+};
 
 export const DEFAULT_LLMS_TS = `import type { LlmsConfig } from 'vanilla-press';
 
@@ -139,7 +139,7 @@ export default {
     }
   }
 } satisfies LlmsConfig;
-`
+`;
 
 export const DEFAULT_MENU_TS = `import type { MenuConfig } from 'vanilla-press';
 
@@ -153,7 +153,7 @@ export default [
     ]
   }
 ] satisfies MenuConfig;
-`
+`;
 
 export const DEFAULT_LANGUAGES_TS = `import type { LanguageMessages } from 'vanilla-press';
 
@@ -245,7 +245,7 @@ export default {
     copied: 'Copied',
   }
 } satisfies LanguageMessages;
-`
+`;
 
 export const DEFAULT_SIDEBAR_TS = `import type { SidebarConfig } from 'vanilla-press';
 
@@ -260,4 +260,4 @@ export default [
     ]
   }
 ] satisfies SidebarConfig;
-`
+`;

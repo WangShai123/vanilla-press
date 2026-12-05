@@ -21,27 +21,20 @@ vanilla-press-repo/
 
 ## 维护命令
 
-- `npm install --workspace vanilla-press`：安装开发环境依赖。
-- `npm run fix`：格式检查和修复。
-- `npm run build`：在仓库根目录打包官网，读取 `docs/`、`vp/` 和 `assets/`，输出到 `dist/`。
-- `npm run dev`：启动官网本地预览服务，监听 `docs/`、`vp/` 和 `assets/` 并自动刷新页面。
-- `npm run check`：格式、lint、类型检查。
-- `npm run test`：运行核心包测试。
-- `npm run sync:create-template`：把根目录 `docs/` 和 `vp/` 同步到 `packages/create-vanilla-press/template/`。
-- `npm --workspace vanilla-press run build`：编译核心包发布产物。
+在仓库根目录使用 `package.json` 中 `packageManager` 指定的 pnpm 版本执行以下命令。
+
+- `pnpm install` 安装整个工作区的开发依赖。
+- `pnpm run fix` 执行格式检查和修复。
+- `pnpm run build` 打包官网，读取 `docs/`、`vp/` 和 `assets/`，输出到 `dist/`。
+- `pnpm run dev` 启动官网本地预览服务，监听 `docs/`、`vp/` 和 `assets/` 并自动刷新页面。
+- `pnpm run check` 执行格式、lint 和类型检查。
+- `pnpm run test` 运行核心包测试。
+- `pnpm run sync:create-template` 把根目录 `docs/` 和 `vp/` 同步到 `packages/create-vanilla-press/template/`。
+- `pnpm run build:packages` 编译核心包发布产物。
 
 ## 发布
 
 ```bash
-npm publish --workspace vanilla-press
-npm publish --workspace create-vanilla-press
+pnpm --filter vanilla-press publish
+pnpm --filter create-vanilla-press publish
 ```
-
-## 忽略规则
-
-- `dist/`
-- `packages/*/dist/`
-- `packages/create-vanilla-press/template/`
-- `coverage/`
-- `output/`
-- `*.tgz`

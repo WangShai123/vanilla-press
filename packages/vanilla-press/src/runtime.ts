@@ -1,1 +1,1 @@
-export { initDocPage } from './runtime/index.ts'
+export { initDocPage } from './runtime/index.ts';

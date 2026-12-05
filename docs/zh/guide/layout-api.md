@@ -65,8 +65,8 @@ export default function initLandingLayout(root: Document, config: unknown) {
   root
     .querySelectorAll('.landing-layout:not([data-layout-ready="true"])')
     .forEach((node) => {
-      node.setAttribute('data-layout-ready', 'true')
-    })
+      node.setAttribute('data-layout-ready', 'true');
+    });
 }
 ```
 

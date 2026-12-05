@@ -54,9 +54,9 @@
   background-color: var(--ui-bg) !important;
 }
 
-.vp-menu.j-menu .menu .menu-item.current-menu-item>a,
+.vp-menu.j-menu .menu .menu-item.current-menu-item > a,
 .vp-menu.j-menu .menu .menu-item a:hover,
-.vp-menu.j-menu .menu .menu-item.menu-item-has-children:hover>a {
+.vp-menu.j-menu .menu .menu-item.menu-item-has-children:hover > a {
   color: var(--tone-text);
   background: var(--tone-soft);
 }

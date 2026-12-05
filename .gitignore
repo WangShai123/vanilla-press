@@ -1,5 +1,4 @@
 .DS_Store
-.vscode
 .github
 node_modules
 dist
@@ -7,5 +6,4 @@ coverage
 output
 *.tgz
 packages/create-vanilla-press/template
-backup
 vp/cache

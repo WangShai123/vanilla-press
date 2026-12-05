@@ -1,32 +1,32 @@
-import type { RuntimeConfig, SeoData } from '../../types.ts'
-import { deviceClassBootScript } from '../../utilities/device.ts'
-import { editorSizeBootScript } from '../../utilities/editor-size.ts'
-import { escapeHtml } from '../../utilities/html.ts'
-import { toText } from '../../utilities/string.ts'
-import { themeBootScript } from '../../utilities/theme.ts'
+import type { RuntimeConfig, SeoData } from '../../types.ts';
+import { deviceClassBootScript } from '../../utilities/device.ts';
+import { editorSizeBootScript } from '../../utilities/editor-size.ts';
+import { escapeHtml } from '../../utilities/html.ts';
+import { toText } from '../../utilities/string.ts';
+import { themeBootScript } from '../../utilities/theme.ts';
 
 interface HeadOptions {
-  title: string
-  seo: SeoData
-  themeEnabled: boolean
-  themeDefault: unknown
-  i18nRedirectScript: string
-  cssHref: string
-  stylesheets?: string[]
-  faviconHref: string
-  config?: RuntimeConfig
+  title: string;
+  seo: SeoData;
+  themeEnabled: boolean;
+  themeDefault: unknown;
+  i18nRedirectScript: string;
+  cssHref: string;
+  stylesheets?: string[];
+  faviconHref: string;
+  config?: RuntimeConfig;
 }
 
 function renderSeoMeta(seo: SeoData = {}): string {
   return ['keywords', 'description']
     .map((name) => {
-      const content = toText(seo[name]).trim()
+      const content = toText(seo[name]).trim();
       return content
         ? `  <meta name="${name}" content="${escapeHtml(content)}">`
-        : ''
+        : '';
     })
     .filter(Boolean)
-    .join('\n')
+    .join('\n');
 }
 
 export function renderHead({
@@ -40,12 +40,12 @@ export function renderHead({
   faviconHref,
   config,
 }: HeadOptions): string {
-  const seoMeta = renderSeoMeta(seo)
-  const deviceBootScript = deviceClassBootScript()
-  const editorBootScript = editorSizeBootScript(config)
+  const seoMeta = renderSeoMeta(seo);
+  const deviceBootScript = deviceClassBootScript();
+  const editorBootScript = editorSizeBootScript(config);
   const pageStylesheets = stylesheets
     .map((href) => `  <link rel="stylesheet" href="${href}">`)
-    .join('\n')
+    .join('\n');
 
   return `<head>
   <meta charset="utf-8">
@@ -64,5 +64,5 @@ export function renderHead({
   <link rel="icon" href="${faviconHref}">
   <link rel="stylesheet" href="${cssHref}">
 ${pageStylesheets ? `${pageStylesheets}\n` : ''}
-</head>`
+</head>`;
 }

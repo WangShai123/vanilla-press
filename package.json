@@ -1,14 +1,12 @@
 {
   "name": "vanilla-press-repo",
-  "version": "1.7.12",
+  "version": "1.7.13",
   "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
+  "packageManager": "pnpm@12.26.0",
   "type": "module",
   "scripts": {
     "build": "vanilla-press build",
-    "build:packages": "npm --workspace vanilla-press run build",
+    "build:packages": "pnpm --filter vanilla-press run build",
     "check": "vp fmt --check packages/vanilla-press/src packages/create-vanilla-press/bin packages/create-vanilla-press/src scripts && vp lint packages/vanilla-press/src && tsc --noEmit",
     "fix": "vp check --fix docs packages/vanilla-press/src packages/create-vanilla-press/bin packages/create-vanilla-press/src scripts",
     "dev": "vanilla-press dev",
@@ -16,14 +14,9 @@
     "test": "vp test run --dir packages/vanilla-press/src --passWithNoTests"
   },
   "devDependencies": {
-    "@types/node": "^26.5.1",
-    "@typescript/native-preview": "^7.0.0-dev.20260707.2",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "vanilla-press": "workspace:*",
-    "vite-plus": "^1.6.0"
-  },
-  "allowScripts": {
-    "esbuild@0.28.2": true,
-    "fsevents@2.3.3": true
+    "vite-plus": "catalog:"
   }
 }
