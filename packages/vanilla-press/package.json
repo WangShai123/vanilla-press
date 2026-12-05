@@ -1,6 +1,6 @@
 {
   "name": "vanilla-press",
-  "version": "1.7.13",
+  "version": "1.7.14",
   "private": false,
   "description": "A static documentation generator built on markdown-it.",
   "keywords": [

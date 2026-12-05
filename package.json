@@ -1,6 +1,6 @@
 {
   "name": "vanilla-press-repo",
-  "version": "1.7.13",
+  "version": "1.7.14",
   "private": true,
   "packageManager": "pnpm@12.26.0",
   "type": "module",
