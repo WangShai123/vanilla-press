@@ -12,3 +12,5 @@ catalog:
   vite-plus: 1.9.0
 overrides:
   vite@*: 'catalog:'
+minimumReleaseAgeExclude:
+  - vanilla-jui@1.9.3

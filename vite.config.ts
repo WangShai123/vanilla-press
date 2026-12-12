@@ -11,6 +11,8 @@ export default defineConfig({
       'output/**',
       'packages/*/dist/**',
       'packages/create-vanilla-press/template/**',
+      'docs/en/guide/component-list.md',
+      'docs/zh/guide/component-list.md',
     ],
     options: {
       typeAware: true,

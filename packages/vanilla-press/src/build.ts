@@ -81,8 +81,8 @@ import {
 import {
   cleanHtml,
   htmlText,
-  rewriteMediaAssetUrls,
   transformComponentTags,
+  transformDocumentMedia,
 } from './utilities/html.ts';
 import {
   defaultLocaleRoute,
@@ -1622,7 +1622,7 @@ export function renderSource(
   };
   const rendered = md.render(source.markdown, env);
   const articleBody = injectLlmsControls(
-    rewriteMediaAssetUrls(
+    transformDocumentMedia(
       cleanHtml(transformComponentTags(rendered)),
       source.rel
     ),

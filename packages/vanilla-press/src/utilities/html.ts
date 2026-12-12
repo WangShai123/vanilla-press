@@ -251,14 +251,15 @@ function rewriteMediaAttribute(
   node.setAttribute(attr, relativeAsset(pageRel, target));
 }
 
-export function rewriteMediaAssetUrls(html: string, pageRel: string): string {
+export function transformDocumentMedia(html: string, pageRel: string): string {
   if (!/<(?:img|video|source)\b/i.test(html)) return html;
 
   const dom = new JSDOM(`<main>${html}</main>`);
   const main = dom.window.document.querySelector('main');
   if (!main) return html;
 
-  for (const node of Array.from(main.querySelectorAll('img[src]'))) {
+  for (const node of Array.from(main.querySelectorAll('img'))) {
+    node.setAttribute('loading', 'lazy');
     rewriteMediaAttribute(node, 'src', pageRel);
   }
 

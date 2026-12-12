@@ -83,11 +83,11 @@
 }
 
 .vp-header-actions,
-.vp-locale {
+.vp-locale.j-select {
   color: var(--tone-caption);
 }
 
-.vp-locale {
+.vp-locale.j-select {
   appearance: none;
   border: none;
   outline: none;

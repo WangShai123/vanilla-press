@@ -47,10 +47,8 @@ export function toHtml(file) {
 @tab 选项二
 
 内容二
-```
 :::
-
-````
+```
 
 :::
 
@@ -89,7 +87,7 @@ export function toHtml(file) {
 
 每个 HTML 会自动写入自己的 `initDocPage({ components: [...] })` 脚本。
 :::
-````
+```
 
 :::
 
@@ -287,6 +285,23 @@ export default {
 ```
 
 :::
+
+### Emoji
+
+::: tabs
+@tab 示例
+
+:tada: :100:
+
+@tab 语法
+
+```markdown
+:tada: :100:
+```
+
+:::
+
+这里可以找到 [所有支持的 emoji 列表](https://github.com/mdit-plugins/mdit-plugins/blob/main/packages/plugin-emoji/src/data/full.ts)。
 
 ## 标签组件
 

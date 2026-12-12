@@ -47,10 +47,8 @@ Content A
 @tab Option B
 
 Content B
-```
 :::
-
-````
+```
 
 :::
 
@@ -89,7 +87,7 @@ Code blocks keep `language-*` classes and render base token styles.
 
 Each page injects its own `initDocPage({ components: [...] })` script.
 :::
-````
+```
 
 :::
 
@@ -287,6 +285,23 @@ This is a details panel.
 ```
 
 :::
+
+### Emoji
+
+::: tabs
+@tab Demo
+
+:tada: :100:
+
+@tab Syntax
+
+```markdown
+:tada: :100:
+```
+
+:::
+
+A [list of all emojis](https://github.com/mdit-plugins/mdit-plugins/blob/main/packages/plugin-emoji/src/data/full.ts) is available.
 
 ## Tag Components
 
