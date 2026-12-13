@@ -13,4 +13,4 @@ catalog:
 overrides:
   vite@*: 'catalog:'
 minimumReleaseAgeExclude:
-  - vanilla-jui@1.9.3
+  - vanilla-jui@1.9.3 || 1.9.4

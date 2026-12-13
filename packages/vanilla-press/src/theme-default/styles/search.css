@@ -1,8 +1,6 @@
-#global-search .modal-body {
-  scrollbar-width: thin;
-  scrollbar-color: var(--ui-border-subtle) transparent;
+.j-modal.is-fullscreen {
+  width: 100%;
 }
-
 .vp-search-panel {
   display: flex;
   flex-direction: column;
